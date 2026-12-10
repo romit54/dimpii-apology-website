@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
@@ -8,19 +8,11 @@ const floatingHearts = Array.from({ length: 18 }, (_, i) => ({
 }));
 
 function App() {
-  const [page, setPage] = useState(() => window.location.pathname.replace(/\/$/, "") === "/note" ? "note" : "home");
+  const [page, setPage] = useState("home");
   const [opened, setOpened] = useState(false);
   const [answered, setAnswered] = useState(false);
 
-  useEffect(() => {
-    const handlePopState = () => setPage(window.location.pathname.replace(/\/$/, "") === "/note" ? "note" : "home");
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
   const navigate = (nextPage) => {
-    const path = nextPage === "note" ? "/note" : "/";
-    if (window.location.pathname !== path) window.history.pushState({}, "", path);
     setPage(nextPage);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -60,7 +52,7 @@ function App() {
           </section>
           <section className="note-section note-page-section">
             <div className="note-card">
-              <div className="card-corner">✳</div><div className="card-heart">♡</div>
+              <div className="card-corner">✶</div><div className="card-heart">♡</div>
               <h2>I'm sorry, <em>Dimpii.</em></h2>
               <p className="note-lead">Three days without calling you. I know.</p>
               <div className="note-divider"><span>✦</span></div>
